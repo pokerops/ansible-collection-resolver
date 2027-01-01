@@ -3,6 +3,7 @@ extends: default
 
 ignore: |
   roles/
+  .devbox/
   *.j2.yml
   .venv/
   .ansible/

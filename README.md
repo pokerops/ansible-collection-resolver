@@ -7,7 +7,7 @@ An [ansible collection](https://galaxy.ansible.com/ui/repo/published/pokerops/re
 
 ## Requirements
 
-- Ansible 2.9 or higher
+- Ansible 2.15 or higher
 
 ## Features
 
@@ -53,6 +53,17 @@ Include the collection in your playbook:
 | resolver_group              | Target host group                 | No       | all        |
 | resolver_unsupported_ignore | Ignore unsupported configurations | No       | false      |
 | resolver_netplan_package    | Netplan package name              | No       | netplan.io |
+
+## Testing
+
+Collection is tested against the following guest OS:
+
+- Ubuntu Noble
+- Ubuntu Jammy
+- Debian Bookworm
+- AlmaLinux 9
+
+You can test the collection directly from sources using command `devbox run -- just requirements test`
 
 ## License
 

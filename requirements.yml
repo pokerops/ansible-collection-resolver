@@ -1,8 +1,11 @@
 ---
 collections:
-  - name: pokerops.crowdstrike
+  - name: pokerops.resolver
     source: .
     type: dir
-  - name: nephelaiio.plugins
-  - name: nephelaiio.libvirt
-  - name: crowdstrike.falcon
+  - name: https://github.com/nephelaiio/ansible-collection-plugins.git
+    type: git
+    version: 0.1.7
+  - name: https://github.com/nephelaiio/ansible-collection-libvirt.git
+    type: git
+    version: 0.6.8

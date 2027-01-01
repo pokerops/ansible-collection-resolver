@@ -32,7 +32,7 @@
 
     - name: Verify resolver configuration
       ansible.builtin.assert:
-        that: resolver_config.content | b64decode | regex_search("nameserver {{ item }}")
+        that: resolver_config.content | b64decode is search("nameserver " ~ item)
       loop: "{{ verification_resolvers | default(resolver_nameservers) }}"
 
     - name: Verify host resolution
@@ -53,7 +53,7 @@
 
         - name: Verify resolver configuration
           ansible.builtin.assert:
-            that: resolver_config.content | b64decode | regex_search("nameserver {{ item }}")
+            that: resolver_config.content | b64decode is search("nameserver " ~ item)
           loop: "{{ verification_resolvers | default(resolver_nameservers) }}"
 
         - name: Verify host resolution
