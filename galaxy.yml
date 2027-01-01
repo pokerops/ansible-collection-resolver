@@ -1,7 +1,7 @@
 ---
 namespace: pokerops
 name: resolver
-version: 0.0.6
+version: 0.0.7
 readme: README.md
 authors:
   - Ted Cook <teodorocook@gmail.com>
@@ -9,8 +9,9 @@ description: This collection provides a standard way for managing dns configurat
 license:
   - MIT
 tags:
-  - reolver
+  - resolver
   - dns
+  - networking
 dependencies:
   "nephelaiio.plugins": "*"
 repository: http://github.com/pokerops/ansible-collection-resolver
@@ -20,3 +21,8 @@ issues: http://github.com/pokerops/ansible-collection-resolver/issues
 build_ignore:
   - .devbox
   - .venv
+  - .git
+  - .ansible
+  - .claude
+  - ansible_collections
+  - libvirt

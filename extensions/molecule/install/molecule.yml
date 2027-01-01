@@ -7,14 +7,8 @@ dependency:
 driver:
   name: default
 platforms:
-  - name: jammy
-    image: https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64.img
-  - name: noble
-    image: https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img
-  - name: bookworm
-    image: https://cloud.debian.org/images/cloud/bookworm/latest/debian-12-generic-amd64.qcow2
-  - name: alma9
-    image: https://repo.almalinux.org/almalinux/9/cloud/x86_64/images/AlmaLinux-9-GenericCloud-latest.x86_64.qcow2
+  - name: resolver-${MOLECULE_SCENARIO}-${MOLECULE_KVM_DISTRO}-01
+    image: "${MOLECULE_KVM_IMAGE}"
 provisioner:
   name: ansible
   config_options:
@@ -50,8 +44,10 @@ scenario:
   cleanup_sequence:
     - cleanup
   test_sequence:
+    - destroy
     - dependency
     - create
     - prepare
     - converge
     - verify
+    - destroy

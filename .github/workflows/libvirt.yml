@@ -1,35 +1,51 @@
 ---
 name: libvirt
 
-env:
-  DEVBOX_VERSION: ${{ vars.DEVBOX_VERSION }}
-
 on:
   pull_request:
     branches:
       - master
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   libvirt:
     name: libvirt
     runs-on: libvirt
+    strategy:
+      matrix:
+        scenario:
+          - install
+        image:
+          - name: https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64.img
+            distro: jammy
+          - name: https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img
+            distro: noble
+          - name: https://cloud.debian.org/images/cloud/bookworm/latest/debian-12-generic-amd64.qcow2
+            distro: bookworm
+          - name: https://repo.almalinux.org/almalinux/9/cloud/x86_64/images/AlmaLinux-9-GenericCloud-latest.x86_64.qcow2
+            distro: alma9
+    env:
+      MOLECULE_LOGDIR: "/tmp/logs"
+      GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
     steps:
-      - name: Check out the codebase
-        uses: actions/checkout@v4
+      - name: Run devbox tests
+        uses: pokerops/ansible-utils@master
+        with:
+          run: >
+            just
+            --set MOLECULE_SCENARIO ${{ matrix.scenario }}
+            --set MOLECULE_KVM_IMAGE ${{ matrix.image.name }}
+            --set MOLECULE_KVM_DISTRO ${{ matrix.image.distro }}
+            requirements test
 
-      - name: Generate devbox locale
-        run: sudo locale-gen C.UTF-8
-
-      - name: Install devbox
-        uses: jetify-com/devbox-install-action@v0.12.0
-
-      - name: Debug test environment
-        run: devbox run -- make debug
-
-      - name: Install role requirements
-        run: devbox run -- make requirements
-
-      - name: Run molecule tests.
-        run: devbox run -- make test
-        env:
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+      - name: Upload install logs
+        uses: actions/upload-artifact@v7
+        with:
+          name: install.${{ matrix.image.distro }}
+          path: |
+            ${{ env.MOLECULE_LOGDIR }}/*.log
+          if-no-files-found: ignore
+        if: always()
